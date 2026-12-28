@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Future Signals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial;padding:16px}
+header{text-align:center;padding:20px}
+h1{color:#35e6a0}
+.card{background:#111c2e;border:1px solid #293951;border-radius:14px;padding:16px;margin-bottom:15px}
+select,button{width:100%;padding:14px;margin:8px 0;background:#19273b;color:white;border:1px solid #34445c;border-radius:9px;font-size:15px}
+button{background:#087d59;font-weight:bold;border:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{text-align:center;background:#19273b;padding:13px 4px;border-radius:9px}
+.number{font-size:24px;font-weight:bold}
+.green{color:#35e6a0}
+.red{color:#ff5366}
+.small{color:#9ba9bd;font-size:12px}
+.signal{padding:13px 3px;border-bottom:1px solid #293951;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+<h1>AI FUTURE SIGNALS</h1>
+<div class="small">LIVE MARKET + OTC MARKET</div>
+<div id="clock" class="small"></div>
+</header>
+
+<div class="card">
+<h3>Market Settings</h3>
+<select id="market">
+<option>LIVE MARKET</option>
+<option>OTC MARKET</option>
+</select>
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>USD/BRL</option>
+</select>
+<select>
+<option>1 Minute Expiry</option>
+</select>
+<button onclick="generate()">GENERATE SIGNAL LIST</button>
+<p id="status" class="small">Waiting for verified market data...</p>
+</div>
+
+<div class="card">
+<h3>Signal Summary</h3>
+<div class="stats">
+<div class="stat"><div id="total" class="number">0</div>TOTAL</div>
+<div class="stat"><div id="buy" class="number green">0</div>BUY</div>
+<div class="stat"><div id="put" class="number red">0</div>PUT</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Future Signals</h3>
+<div class="small">Pakistan Time UTC+5</div>
+<div id="signals" class="small">No verified signals available.</div>
+</div>
+
+<div class="card">
+<h3>Accuracy Tracker</h3>
+<p>WIN: 0 | LOSS: 0</p>
+<p class="small">Accuracy will appear after verified results.</p>
+</div>
+
+<script>
+function clock(){
+document.getElementById("clock").textContent=
+new Date().toLocaleString("en-GB",{timeZone:"Asia/Karachi"});
+}
+setInterval(clock,1000);
+clock();
+
+function generate(){
+document.getElementById("status").textContent=
+"Real market data connection required. No signals generated.";
+document.getElementById("signals").textContent=
+"Waiting for verified market data.";
+}
+</script>
+</body>
+</html>
